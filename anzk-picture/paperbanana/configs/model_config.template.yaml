@@ -1,0 +1,59 @@
+# Copyright 2026 Google LLC
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
+# Model and API Configuration for PaperVizAgent
+
+# Default Models (must not be empty — used for all generation calls)
+defaults:
+  main_model_name: "gemini-3.1-pro-preview"
+  image_gen_model_name: "gemini-3.1-flash-image-preview"
+  
+# API Keys. If you are using all gemini models, you can leave the other keys empty.
+api_keys:
+  google_api_key: "" # e.g. "xxxxxxxxxxxxx"
+  openai_api_key: ""
+  anthropic_api_key: ""
+  openrouter_api_key: "" # e.g. "sk-or-v1-xxxxx". Set model_name to "openrouter/<model>" to use.
+  orcarouter_api_key: "" # e.g. "sk-orca-xxxxx". Set model_name to "orcarouter/<model>" to use.
+  api_route_api_key: "" # Or API_ROUTE_API_KEY. Text: main_model_name="api-route/gpt-6.1-sol".
+  atlascloud_api_key: "" # Set model_name to "atlas/<model>" to use Atlas Cloud.
+  runcrate_api_key: "" # Set model_name to "runcrate/<model>" to use Runcrate, e.g. "runcrate/deepseek-ai/DeepSeek-V4.1-Flash".
+  cloudgpu_api_key: "" # Or CLOUDGPU_API_KEY. Set model_name to "cloudgpu/<model>" to use CloudGPU, e.g. "cloudgpu/deepseek-v4-flash".
+  teamorouter_api_key: "" # Or TEAMOROUTER_API_KEY. Set model_name to "teamorouter/<model>" to use TeamoRouter, e.g. "teamorouter/deepseek-v4-flash".
+  llmtr_api_key: "" # Or LLMTR_API_KEY. Set model_name to "llmtr/<model>" to use LLMTR, e.g. "llmtr/qwen/qwen3.8-flash".
+  martllm_api_key: "" # Or MARTLLM_API_KEY. Set model_name to "martllm/<model>" to use MartLLM, e.g. "martllm/deepseek/deepseek-v4-flash".
+  morse_api_key: "" # Or MORSE_API_KEY. Set model_name to "morse/<model>" to use Morse, e.g. "morse/deepseek/deepseek-v4.1-flash".
+  aimlapi_api_key: "" # Or AIMLAPI_API_KEY. Set model_name to "aimlapi/<model>" to use AI/ML API, e.g. "aimlapi/google/gemini-3.8-flash".
+  local_openai_api_key: "" # Optional for local/<model>. Defaults to "local".
+  ollama_api_key: "" # Optional for ollama/<model>. Defaults to "ollama".
+  litellm_api_key: "" # Optional for litellm/<provider>/<model> (text and image), e.g. "litellm/vertex_ai/gemini-3-pro-image-preview". Leave empty to use that provider's own env credentials. Needs: pip install "litellm>=1.97.0,<1.106.0".
+
+base_urls:
+  api_route_base_url: "https://global.api-route.com/v1" # Or API_ROUTE_BASE_URL.
+  atlascloud_base_url: "https://api.atlascloud.ai/v1"
+  runcrate_base_url: "https://api.runcrate.ai/v1"
+  cloudgpu_base_url: "https://cloudgpu.app/v1" # Or CLOUDGPU_BASE_URL.
+  teamorouter_base_url: "https://api.teamorouter.com/v1" # Or TEAMOROUTER_BASE_URL.
+  llmtr_base_url: "https://llmtr.com/v1" # Or LLMTR_BASE_URL.
+  martllm_base_url: "https://api.martllm.com/v1" # Or MARTLLM_BASE_URL.
+  morse_base_url: "https://inference.trymorse.ai/v1" # Or MORSE_BASE_URL.
+  aimlapi_base_url: "https://api.aimlapi.com/v1" # Or AIMLAPI_BASE_URL.
+  # Text-only OpenAI-compatible servers. Image agents reject local/ and ollama/.
+  local_openai_base_url: "" # Required for local/<model>, e.g. "http://127.0.0.1:8000/v1"
+  ollama_base_url: "" # Optional override; ollama/<model> defaults to http://localhost:11434/v1
+  litellm_base_url: "" # Optional for litellm/ models, e.g. a LiteLLM proxy at "http://localhost:4000".
+
+# API Route is opt-in for text generation via the api-route/ prefix.
+# Keep image_gen_model_name and its provider key configured separately.
+# Setup: https://www.api-route.com/en/docs/quickstart

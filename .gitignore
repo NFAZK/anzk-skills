@@ -1,0 +1,17 @@
+# Bytecode & virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+
+# Secrets & local runtime configs
+.env
+.env.*
+**/configs/model_config.yaml
+
+# Downloaded benchmark datasets & temporary outputs
+**/data/PaperBananaBench/
+*.log
+.DS_Store
+Thumbs.db

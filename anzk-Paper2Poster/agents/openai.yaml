@@ -1,0 +1,7 @@
+interface:
+  display_name: "anzk-Paper2Poster"
+  short_description: "Turn papers into poster-ready copy, layout, and runbooks"
+  default_prompt: "Use $anzk-Paper2Poster to turn this paper into a conference poster package."
+
+policy:
+  allow_implicit_invocation: true
