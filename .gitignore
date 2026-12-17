@@ -9,6 +9,7 @@ venv/
 .env
 .env.*
 **/configs/model_config.yaml
+**/interface/installed.py
 
 # Downloaded benchmark datasets & temporary outputs
 **/data/PaperBananaBench/

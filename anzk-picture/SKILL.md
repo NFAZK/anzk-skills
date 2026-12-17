@@ -1,23 +1,24 @@
 ---
 name: anzk-picture
-description: 科研插图、论文统计图、纯矢量 SVG/draw.io 架构图、AI 位图与 Blender 3D 渲染全栈技能（融合 PaperBanana、scibox-diagram、Blender 5.2/5.3 与 imagegen）。支持 PaperBanana 五智能体论文方法图/统计图生成与多轮评审（含完整脚本与 NeurIPS 2025 风格指南）、HTML5+SVG / draw.io 纯矢量示意图、Blender 三维建模/Cycles/EEVEE 渲染与资产 QA、AI 位图生成与色键抠图合成。
+description: 科研插图、论文统计图、LaTeX 实验表格、纯矢量 SVG/draw.io 架构图、AI 位图与 Blender 3D 渲染全栈技能（融合 PaperBanana、PaperDraw、scibox-diagram、Blender 5.2/5.3 与 imagegen）。支持 PaperBanana 五智能体方法图/统计图生成与评审、PaperDraw 整篇论文多模型并行竞稿/TeX 点数级印刷排版/LaTeX 色带表格与 PDF 字体碰撞质检（figcheck）、HTML5+SVG / draw.io 纯矢量图、Blender 三维渲染与 QA、AI 位图与色键抠图合成。
 license: MIT
 compatibility: Blender 5.2 LTS / 5.3+, Python 3.11+
 allowed-tools: Bash(*), Read, Write, Edit, Grep, Glob
 ---
 
-# anzk-picture：科研架构图、论文统计图、AI 位图与 Blender 3D 渲染全栈技能
+# anzk-picture：科研架构图、论文图表/表格、AI 位图与 Blender 3D 渲染全栈技能
 
-本技能由 `PaperBanana` + `scibox-diagram` + `blender-core` + `blender-rendering` + `blender-asset-qa` + `imagegen` 融合而成，所有可执行脚本、子引擎与参考文档均独立封装在本目录（`paperbanana/`、`scripts/`、`references/`、`assets/`）内，不依赖其他技能。
+本技能由 `PaperBanana` + `PaperDraw` + `scibox-diagram` + `blender-core` + `blender-rendering` + `blender-asset-qa` + `imagegen` 七大模块融合而成，所有可执行脚本、子引擎、字体与参考文档均独立封装在本目录（`paperbanana/`、`paperdraw/`、`scripts/`、`references/`、`assets/`）内，不依赖其他技能。
 
 ## 一、路径选择
 | 需求场景 | 推荐路径 | 核心入口 |
 |---|---|---|
-| 从论文 Method 文本或原始数据自动生成顶会方法架构图、全类型统计图表 | **路径 A：PaperBanana 五步规划评审流** | `paperbanana/skill/run.py` 或 Agent 内按 `references/paperbanana-neurips-guide.md` + `neurips2025_{diagram,plot}_style_guide.md` 执行 |
+| 从单段论文 Method 或原始数据快速规划生成顶会方法架构图、统计图 | **路径 A：PaperBanana 五步规划评审流** | `paperbanana/skill/run.py` 或按 `references/paperbanana-neurips-guide.md` + `neurips2025_{diagram,plot}_style_guide.md` 执行 |
+| 整篇 LaTeX 论文图表统筹（Figure 1/实验图/LaTeX 色带实验表/附录）、TeX pt 精确栏宽活字排版、多模型并行竞稿与 PDF 印刷质检 | **路径 E：PaperDraw 论文图表与印刷质检引擎** | `references/paperdraw-guide.md` + `paperdraw/scripts/{figkit,printpage,figcheck,round,artist}.py` |
 | 2D 可编辑矢量架构图、技术路线图、全景闭环机制图（`.drawio` / 纯矢量 `HTML+SVG→PDF`） | **路径 B：draw.io / HTML+SVG 科研矢量图** | `scripts/{roadmap_5band,framework_3col,stageflow_3col,taskflow_land,render_svg_pdf}.py` + `references/{dl-vector-ha2f,visual-style-gallery}.md` |
 | 3D 立体卡片、玻璃/金属质感模块、光影透视架构图或三维资产 | **路径 C：Blender 3D 建模与渲染** | `scripts/run_in_blender.py` + `render_batch.py` + `qa_check.py` |
 | 角色徽章、概念插画、图标贴图、局部重绘、绿幕/纯色透明抠图 | **路径 D：AI 位图生成与抠图** | 内置 `image-generator` 或 `scripts/image_gen.py` + `remove_chroma_key.py` |
-| 混合出图：PaperBanana 构图审美 + 2.5D 矢量/3D 元素/抠图徽章合成 | **路径 A + B + C + D 协同** | 先按路径 A 规划构图与配色 → `render_drawio_png.py` / Blender / 抠图 + `Pillow` 合成 |
+| 混合出图：PaperBanana 构图 + 纯矢量/3D/抠图合成 + PaperDraw 印刷质检 | **多路径协同** | 路径 A 定构图 → 路径 B/C/D/E 出矢量图 → `paperdraw/scripts/figcheck.py` 验嵌入字体与字号碰撞 |
 
 ---
 
@@ -95,5 +96,20 @@ allowed-tools: Bash(*), Read, Write, Edit, Grep, Glob
 
 ---
 
-## 六、参考图风格持续学习与图鉴沉淀（`references/visual-style-gallery.md`）
+## 六、路径 E：PaperDraw 整篇论文图表/LaTeX 表格与印刷质检引擎（原 `PaperDraw`）
+
+完整工具用法、四类展示体裁（Figure 1 / 实验图 / Banded 色带实验表 / 附录）规范与多模型竞稿协议见 `references/paperdraw-guide.md`（原版详细编排文档位于 `paperdraw/ORGANIZER.md`、`paperdraw/kinds/*/guide.md` 与 `paperdraw/references/{plots,tables}.md`）。
+
+1. **三大即插即用印刷级工具（单张图也可直接调用）**：
+   - **字体自动嵌入矢量打印**：`python paperdraw/scripts/printpage.py PAGE.html [OUT.pdf]`（自动注入 `paperdraw/fonts/` 下的 `Lexend` 与 `Roboto Serif` 开源精良字体，用 `@page { size: Wpt Hpt; margin: 0 }` 按论文精确栏宽点数导出真矢量活字 PDF + 3× PNG；亦支持 `SCRIPT.py` 与 `picture.tex`）。
+   - **TeX 点数级 Matplotlib 套件（`paperdraw/scripts/figkit.py`）**：按 `\the\columnwidth` / `\the\textwidth`（pt）精确布局，外置偏移坐标轴（`OFFSET=5pt`）、内置 `pdf.fonttype=42` 零 Type 3 字体与精确字形宽度测量 `K.text_width()`。
+   - **PDF 印刷硬指标质检门禁（`paperdraw/scripts/figcheck.py`）**：任何论文 PDF 插图交付前运行 `python paperdraw/scripts/figcheck.py FIGURE.pdf --width <栏宽pt> --floor 7.0`，强制核验：尺寸误差 `<=0.75pt`、字体 100% 嵌入且零 Type 3、字号 `>=7pt`、线宽 `>=0.4pt`、零文字重叠/裁切/穿线。
+2. **LaTeX 实验表与整篇规划核心准则**：
+   - 正文表格采用 **Banded 设计感样式**（着色表头 + `\aboverulesep=0pt` 无缝交替浅色行带 + 零竖线 + 单列可选内嵌 `\rule{W}{H}` 微条形图），附录表格采用纯 `booktabs` **Open 样式**；超宽改结构禁强缩。
+   - 全篇先定 `display-plan.md`（一图一结论、图表不重复同一数据或单一形式、全篇共用语义色板与 `Lexend`/`Roboto Serif` 字体、禁用平庸 Arial/Helvetica、禁中圆点 `·` 分隔符与斜排长标签）。
+3. **多模型并行竞稿流水线**：本机已在 `paperdraw/interface/installed.py` 接通 `codex` 与 `claude` 双家族并完成 Windows 原生适配；建立 `studio.json` 后可通过 `round.py draw STUDIO 4` 并行出 4 版盲选方案，再用 `artist.py say` 精修、`round.py proof` 做双模型 + 幽灵数字（`strays`）三重校对。（注：涉及编译 `.tex` 表格与 `onpage.py` 整页预览的功能需本机安装 `tectonic` 或 TeX Live `latexmk`。）
+
+---
+
+## 七、参考图风格持续学习与图鉴沉淀（`references/visual-style-gallery.md`）
 当用户发来新的参考样图要求学习充实本技能时，按**「1. 裁剪画布与像素级实测 HEX 色板 → 2. 拆解宏观拓扑动线与比例 → 3. 提炼容器嵌套层级与连接符语义 → 4. 归纳微观图元/公式混排语法」**四步提取：将裁剪后的干净样图归档至 `assets/style-gallery/styleXX-<name>.png`，在 `references/visual-style-gallery.md` 中去重追加或合并为新风格条目（同步更新顶部索引表），必要时在 `SKILL.md` 补一行路由索引，保持主文件精炼不膨胀。
