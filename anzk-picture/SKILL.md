@@ -1,6 +1,6 @@
 ---
 name: anzk-picture
-description: 科研插图、论文统计图、LaTeX 实验表格、纯矢量 SVG/draw.io 架构图、AI 位图与 Blender 3D 渲染全栈技能（融合 PaperBanana、PaperDraw、scibox-diagram、Blender 5.2/5.3 与 imagegen）。支持 PaperBanana 五智能体方法图/统计图生成与评审、PaperDraw 整篇论文多模型并行竞稿/TeX 点数级印刷排版/LaTeX 色带表格与 PDF 字体碰撞质检（figcheck）、HTML5+SVG / draw.io 纯矢量图、Blender 三维渲染与 QA、AI 位图与色键抠图合成。
+description: 科研插图、论文统计图（含 Nature 系 16k+ 交互参考图库）、LaTeX 实验表格、纯矢量 SVG/draw.io 架构图、AI 位图与 Blender 3D 渲染全栈技能（融合 PaperBanana、PaperDraw、AgentFigureGallery、scibox-diagram、Blender 5.2/5.3 与 imagegen）。支持 Nature 顶刊参考图检索与人类审美记忆闭环、PaperBanana 五智能体方法图/统计图生成与评审、PaperDraw 整篇论文多模型并行竞稿/TeX 点数级印刷排版/LaTeX 色带表格与 PDF 字体碰撞质检（figcheck）、HTML5+SVG / draw.io 纯矢量图、Blender 三维渲染与 QA、AI 位图与色键抠图合成。
 license: MIT
 compatibility: Blender 5.2 LTS / 5.3+, Python 3.11+
 allowed-tools: Bash(*), Read, Write, Edit, Grep, Glob
@@ -8,17 +8,18 @@ allowed-tools: Bash(*), Read, Write, Edit, Grep, Glob
 
 # anzk-picture：科研架构图、论文图表/表格、AI 位图与 Blender 3D 渲染全栈技能
 
-本技能由 `PaperBanana` + `PaperDraw` + `scibox-diagram` + `blender-core` + `blender-rendering` + `blender-asset-qa` + `imagegen` 七大模块融合而成，所有可执行脚本、子引擎、字体与参考文档均独立封装在本目录（`paperbanana/`、`paperdraw/`、`scripts/`、`references/`、`assets/`）内，不依赖其他技能。
+本技能由 `PaperBanana` + `PaperDraw` + `AgentFigureGallery` + `scibox-diagram` + `blender-core` + `blender-rendering` + `blender-asset-qa` + `imagegen` 八大模块融合而成，所有可执行脚本、子引擎、字体与参考文档均独立封装在本目录（`paperbanana/`、`paperdraw/`、`agentfiguregallery/`、`scripts/`、`references/`、`assets/`）内（`AgentFigureGallery` 的 16,341 张完整顶刊参考图像包通过环境变量 `AGENT_FIGURE_GALLERY_ROOT` 外部挂载），不依赖其他技能。
 
 ## 一、路径选择
 | 需求场景 | 推荐路径 | 核心入口 |
 |---|---|---|
+| 写科研统计图/多面板实验图代码前：从 **16,341 张 Nature 系顶刊库**检索参考、网页交互挑图并导出源码与审美记忆包 | **路径 F：AgentFigureGallery 顶刊选图与审美记忆流** | `references/agent-figure-gallery-guide.md` + `agentfiguregallery` CLI（`query`→`gallery --serve`→`prefer`→`bundle`） |
 | 从单段论文 Method 或原始数据快速规划生成顶会方法架构图、统计图 | **路径 A：PaperBanana 五步规划评审流** | `paperbanana/skill/run.py` 或按 `references/paperbanana-neurips-guide.md` + `neurips2025_{diagram,plot}_style_guide.md` 执行 |
 | 整篇 LaTeX 论文图表统筹（Figure 1/实验图/LaTeX 色带实验表/附录）、TeX pt 精确栏宽活字排版、多模型并行竞稿与 PDF 印刷质检 | **路径 E：PaperDraw 论文图表与印刷质检引擎** | `references/paperdraw-guide.md` + `paperdraw/scripts/{figkit,printpage,figcheck,round,artist}.py` |
 | 2D 可编辑矢量架构图、技术路线图、全景闭环机制图（`.drawio` / 纯矢量 `HTML+SVG→PDF`） | **路径 B：draw.io / HTML+SVG 科研矢量图** | `scripts/{roadmap_5band,framework_3col,stageflow_3col,taskflow_land,render_svg_pdf}.py` + `references/{dl-vector-ha2f,visual-style-gallery}.md` |
 | 3D 立体卡片、玻璃/金属质感模块、光影透视架构图或三维资产 | **路径 C：Blender 3D 建模与渲染** | `scripts/run_in_blender.py` + `render_batch.py` + `qa_check.py` |
 | 角色徽章、概念插画、图标贴图、局部重绘、绿幕/纯色透明抠图 | **路径 D：AI 位图生成与抠图** | 内置 `image-generator` 或 `scripts/image_gen.py` + `remove_chroma_key.py` |
-| 混合出图：PaperBanana 构图 + 纯矢量/3D/抠图合成 + PaperDraw 印刷质检 | **多路径协同** | 路径 A 定构图 → 路径 B/C/D/E 出矢量图 → `paperdraw/scripts/figcheck.py` 验嵌入字体与字号碰撞 |
+| 顶刊统计图黄金组合：Nature 16k 库挑图 + TeX 精确栏宽绘制 + PDF 印刷质检 | **路径 F + E 协同** | `agentfiguregallery` 选定参考源码 → `figkit.py` 按栏宽绘制 → `figcheck.py` 验字体嵌入与零碰撞 |
 
 ---
 
@@ -111,5 +112,18 @@ allowed-tools: Bash(*), Read, Write, Edit, Grep, Glob
 
 ---
 
-## 七、参考图风格持续学习与图鉴沉淀（`references/visual-style-gallery.md`）
+## 七、路径 F：AgentFigureGallery 顶刊（Nature 系 16,341 图）交互选图与审美记忆流
+
+完整流程、Nature 色板（`NPG` / `Paul Tol`）与图库扩展门禁见 `references/agent-figure-gallery-guide.md`；轻量 CLI、Web 看板前端与 10 类图型示范代码内置于 `agentfiguregallery/`，完整 16,341 张图像知识库通过环境变量 `AGENT_FIGURE_GALLERY_ROOT` 指向外部克隆目录（新机器可通过 `agentfiguregallery setup --pack full-public` 一键拉取）。
+
+1. **先选图再写代码闭环**：
+   - 查候选规模：`agentfiguregallery query --task "<绘图需求>"`
+   - 开本地选图看板（`http://127.0.0.1:8765/`）：`agentfiguregallery gallery --plot-type <10大类型之一> --task "<需求>" --limit 50 --serve`
+   - 记录偏好并导出源码包：`agentfiguregallery prefer --session <session_id> --like <ID> --select <ID>` → `agentfiguregallery bundle --session <session_id> --copy-scripts`
+   - 读取 `outputs/reference_sessions/<session_id>/export_bundle/reference_bundle.json` 中的稳定 ID（如 `BENCH-...`/`HEAT-...`/`EMB-...`）与原始复现脚本实现绘图代码（严禁将数 GB 图库载入上下文，也严禁复用被 `reject`/`global_reject` 的风格）。
+2. **内置 Nature 10 类图型代码基线**：`agentfiguregallery/examples/plot_type_examples/render_plot_type_examples.py` 提供 `bar_chart`、`benchmark_performance`、`box_violin_distribution`、`embedding_plot`、`heatmap_matrix`、`line_chart`、`microscopy_panel`、`multi_panel_figure`、`scatter_plot`、`spatial_map` 的开箱 Matplotlib 模板（NPG 八色板 `#3C5488/#00A087/#E64B35/...`、去顶右轴、`pdf.fonttype=42`、小写粗体 `a/b/c` 子图角标）。
+
+---
+
+## 八、参考图风格持续学习与图鉴沉淀（`references/visual-style-gallery.md`）
 当用户发来新的参考样图要求学习充实本技能时，按**「1. 裁剪画布与像素级实测 HEX 色板 → 2. 拆解宏观拓扑动线与比例 → 3. 提炼容器嵌套层级与连接符语义 → 4. 归纳微观图元/公式混排语法」**四步提取：将裁剪后的干净样图归档至 `assets/style-gallery/styleXX-<name>.png`，在 `references/visual-style-gallery.md` 中去重追加或合并为新风格条目（同步更新顶部索引表），必要时在 `SKILL.md` 补一行路由索引，保持主文件精炼不膨胀。

@@ -11,8 +11,12 @@ venv/
 **/configs/model_config.yaml
 **/interface/installed.py
 
-# Downloaded benchmark datasets & temporary outputs
+# Downloaded benchmark datasets, external gallery packs & temporary outputs
 **/data/PaperBananaBench/
+**/assets/packs/
+**/outputs/reference_sessions/
+**/.agentfiguregallery/
+*.egg-info/
 *.log
 .DS_Store
 Thumbs.db

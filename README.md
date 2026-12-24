@@ -11,7 +11,7 @@
 | 技能名称 | 核心用途 | 关键能力与内置工具 |
 |---|---|---|
 | **[`anzk-writing`](./anzk-writing/SKILL.md)** | 全场景写作、润色与去 AI 味规范 | 中英文 AI 腔黑名单拦截、15–30 字短句拆分、Perplexity & Burstiness 节奏控制、反防御性“发布会叙事”、`IEEEtran` 双栏排版避坑、中英专项微调指令与保字数小改工作流 |
-| **[`anzk-picture`](./anzk-picture/SKILL.md)** | 科研架构图、论文统计图、LaTeX 实验表、3D 渲染与 AI 配图全栈技能 | 集成 **5 条绘图与质检管线**：<br>1. **PaperBanana 引擎**：五智能体（Retriever→Planner→Stylist→Visualizer→Critic）方法图/统计图规划与 NeurIPS 2025 审美指南<br>2. **PaperDraw 引擎（Windows/macOS/Linux 兼容）**：整篇 LaTeX 论文全局统筹（Figure 1/实验图/Banded 色带实验表/附录）、TeX pt 精确栏宽活字排版（`figkit.py` + `printpage.py` 自动嵌入 `Lexend`/`Roboto Serif`）、多模型并行竞稿与 PDF 印刷级字体/字号/碰撞质检（`figcheck.py`）<br>3. **2D 纯矢量图**：`draw.io` 四套科研模板 + `HTML5+SVG` 纯矢量分块精绘（`rasters == 0` PDF 导出）+ 持续扩充的视觉风格图鉴库<br>4. **Blender 5.2/5.3**：无头建模、Cycles/EEVEE 渲染、色彩管理与几何/材质自动化 QA 门禁<br>5. **AI 位图与抠图**：图像生成/局部重绘 + `remove_chroma_key.py` 边缘去溢色透明抠图 |
+| **[`anzk-picture`](./anzk-picture/SKILL.md)** | 科研架构图、论文统计图（Nature 16k+ 交互图库）、LaTeX 实验表、3D 渲染与 AI 配图全栈技能 | 集成 **6 条绘图与质检管线**：<br>1. **AgentFigureGallery 引擎**：**16,341 张** *Nature* 及子刊复现图交互选图看板（`http://127.0.0.1:8765/`）、人类审美记忆闭环（`like`/`reject`/`select` → `reference_bundle.json`）与 10 大科研图型 Nature 代码基线<br>2. **PaperBanana 引擎**：五智能体（Retriever→Planner→Stylist→Visualizer→Critic）方法图/统计图规划与 NeurIPS 2025 审美指南<br>3. **PaperDraw 引擎（Windows/macOS/Linux 兼容）**：整篇 LaTeX 论文全局统筹（Figure 1/实验图/Banded 色带实验表/附录）、TeX pt 精确栏宽活字排版（`figkit.py` + `printpage.py` 自动嵌入 `Lexend`/`Roboto Serif`）、多模型并行竞稿与 PDF 印刷级字体/字号/碰撞质检（`figcheck.py`）<br>4. **2D 纯矢量图**：`draw.io` 四套科研模板 + `HTML5+SVG` 纯矢量分块精绘（`rasters == 0` PDF 导出）+ 持续扩充的视觉风格图鉴库<br>5. **Blender 5.2/5.3**：无头建模、Cycles/EEVEE 渲染、色彩管理与几何/材质自动化 QA 门禁<br>6. **AI 位图与抠图**：图像生成/局部重绘 + `remove_chroma_key.py` 边缘去溢色透明抠图 |
 | **[`anzk-ppt`](./anzk-ppt/SKILL.md)** | 学术答辩与项目路演 PPT 精修规范 | 锁死模板主色与「1 主色 4 阶梯 + 1 强调色」顶刊色板（内置钴蓝/Lancet/Nature NPG/冷灰蓝）、450 DPI Matplotlib 括号增量柱图与三线表、原生 OOXML 3D 悬浮卡片/视口机壳、`Noto Sans SC`/`DengXian` 字体避坑、PowerPoint COM 导 PDF + `pymupdf` 像素级验收闭环 |
 | **[`anzk-Paper2Poster`](./anzk-Paper2Poster/SKILL.md)** | 学术论文转国际会议海报（Paper2Poster） | 基于源论文提取核心指标与图表，输出高可读性海报文案包（`poster_brief.md`、`poster_copy.md`、`poster_layout.md`、`poster_runbook.md`）及 `Paper2Poster` 可执行 `poster.yaml` 样式与运行命令 |
 
@@ -26,7 +26,8 @@ anzk-skills/
 ├── anzk-ppt/
 │   └── SKILL.md                          # 答辩/路演 PPT 色彩、450 DPI 图表、OOXML 3D 与验收规范
 ├── anzk-picture/
-│   ├── SKILL.md                          # 科研绘图与质检五合一主入口
+│   ├── SKILL.md                          # 科研绘图与质检六合一主入口
+│   ├── agentfiguregallery/               # 内置 AgentFigureGallery 轻量 CLI、Web 选图看板与 Nature 10 图型模板
 │   ├── paperbanana/                      # 内置 PaperBanana 五智能体可执行子引擎
 │   ├── paperdraw/                        # 内置 PaperDraw 论文图表/LaTeX 表格引擎、开源字体与 figcheck 质检套件
 │   ├── scripts/                          # draw.io 模板、HTML+SVG 纯矢量导出、Blender 无头渲染/QA、色键抠图脚本
@@ -79,7 +80,14 @@ npx skills add NFAZK/anzk-skills
 2. **PaperBanana 子引擎 CLI（`anzk-picture/paperbanana/`，可选）**
    - 安装依赖：`uv pip install -r anzk-picture/paperbanana/requirements.txt`
    - 配置环境变量 `OPENROUTER_API_KEY` 或 `GOOGLE_API_KEY`（请勿将真实密钥提交至版本库）
-3. **Blender 三维渲染与 QA（`anzk-picture`，可选）**
+3. **AgentFigureGallery 16,341 张完整顶刊参考库（`anzk-picture/agentfiguregallery/`，可选）**
+   - 安装内置 CLI 并拉取外部 16k 图库（图库通过 `AGENT_FIGURE_GALLERY_ROOT` 外部存放，不污染 Git 仓库）：
+     ```bash
+     pip install -e anzk-picture/agentfiguregallery
+     export AGENT_FIGURE_GALLERY_ROOT="$HOME/AgentFigureGallery-KB"
+     agentfiguregallery setup --pack full-public --manifest-url https://huggingface.co/datasets/dsadd4/AgentFigureGallery/resolve/main/resource_manifest.json
+     ```
+4. **Blender 三维渲染与 QA（`anzk-picture`，可选）**
    - Blender 5.2 LTS / 5.3+（脚本自动检索常见安装路径，也可通过环境变量 `BLENDER_EXE` 指定可执行文件）
 
 ---
@@ -100,7 +108,7 @@ npx skills add NFAZK/anzk-skills
 ## 致谢与来源声明
 
 本仓库对各开源项目的原创工作做明确归属标注：
-- `anzk-picture` 中的五智能体论文插图子引擎与 NeurIPS 2025 审美指南整理自 **[dwzhu-pku/PaperBanana](https://github.com/dwzhu-pku/PaperBanana)**（Apache-2.0）；整篇论文图表/LaTeX 表格编排与 `figkit`/`figcheck` 印刷质检子引擎整理并做 Windows 跨平台适配自 **[xzx34/PaperDraw](https://github.com/xzx34/PaperDraw)**（Apache-2.0，内置 `Lexend`/`Roboto Serif` 字体遵循 SIL OFL 1.1，TrustGen 参考样图遵循 CC BY 4.0）；`draw.io` 模板体系源自 `scibox-diagram`；内置线性图标来自 **[Tabler Icons](https://tabler.io/icons)**（MIT）。
+- `anzk-picture` 中的 *Nature* 系交互参考图库控制器与 10 类图型模板整理自 **[Dsadd4/AgentFigureGallery](https://github.com/Dsadd4/AgentFigureGallery)**（MIT）；五智能体论文插图子引擎与 NeurIPS 2025 审美指南整理自 **[dwzhu-pku/PaperBanana](https://github.com/dwzhu-pku/PaperBanana)**（Apache-2.0）；整篇论文图表/LaTeX 表格编排与 `figkit`/`figcheck` 印刷质检子引擎整理并做 Windows 跨平台适配自 **[xzx34/PaperDraw](https://github.com/xzx34/PaperDraw)**（Apache-2.0，内置 `Lexend`/`Roboto Serif` 字体遵循 SIL OFL 1.1，TrustGen 参考样图遵循 CC BY 4.0）；`draw.io` 模板体系源自 `scibox-diagram`；内置线性图标来自 **[Tabler Icons](https://tabler.io/icons)**（MIT）。
 - `anzk-Paper2Poster` 改名并适配自 **[Paper2Poster/Paper2Poster](https://github.com/Paper2Poster/Paper2Poster)** 官方 `skills/` 模块。
 - `anzk-writing` 中的 AI 写作痕迹核查吸收整合了 **[blader/humanizer](https://github.com/blader/humanizer)** 的公开分类经验。
 

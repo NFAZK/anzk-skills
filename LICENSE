@@ -24,5 +24,6 @@ SOFTWARE.
 Third-Party Notices:
 - `anzk-picture/paperbanana/` incorporates components from `dwzhu-pku/PaperBanana` (Apache-2.0 License, Copyright 2026 Google LLC & contributors).
 - `anzk-picture/paperdraw/` incorporates components from `xzx34/PaperDraw` (Apache-2.0 License; bundled `Lexend` and `Roboto Serif` fonts under SIL Open Font License 1.1; TrustGen reference figure under CC BY 4.0).
+- `anzk-picture/agentfiguregallery/` incorporates the lightweight CLI, web gallery frontend, manifests, and Nature-style plotting templates from `Dsadd4/AgentFigureGallery` (MIT License).
 - `anzk-Paper2Poster/` adapts the lightweight skill specification from `Paper2Poster/Paper2Poster`.
 - Tabler outline SVG icons under `anzk-picture/assets/icons/tabler/` are licensed under the MIT License.
